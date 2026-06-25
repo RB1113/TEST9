@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Last Circle Leaderboard</title>
+
+<style>
+
+*{
+
+box-sizing:border-box;
+
+}
+
+body{
+
+margin:0;
+
+background:
+
+radial-gradient(circle at top,#17176b,#02020d 70%);
+
+color:white;
+
+font-family:Arial,Helvetica,sans-serif;
+
+}
+
+.nav{
+
+height:80px;
+
+background:#050518;
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+padding:0 35px;
+
+border-bottom:1px solid #24245a;
+
+}
+
+.logo{
+
+font-size:28px;
+
+font-weight:900;
+
+
+}
+
+.logo span{
+
+color:#8b00ff;
+
+}
+
+.menu{
+
+display:flex;
+
+gap:40px;
+
+font-weight:bold;
+
+}
+
+.active{
+
+color:white;
+
+border-bottom:4px solid #8b00ff;
+
+padding-bottom:25px;
+
+}
+
+.button{
+
+background:#7000ff;
+
+padding:14px 25px;
+
+border-radius:10px;
+
+font-weight:bold;
+
+}
+
+.container{
+
+padding:35px;
+
+}
+
+h1{
+
+font-size:52px;
+
+margin-bottom:5px;
+
+}
+
+h1 span{
+
+color:#8b00ff;
+
+}
+
+.subtitle{
+
+color:#aaa;
+
+}
+
+.top{
+
+display:flex;
+
+justify-content:space-between;
+
+gap:25px;
+
+margin-top:25px;
+
+}
+
+.card{
+
+background:#090928;
+
+border:1px solid #5720ff;
+
+border-radius:15px;
+
+padding:25px;
+
+}
+
+.score{
+
+width:55%;
+
+}
+
+.score h3{
+
+color:#a100ff;
+
+}
+
+button{
+
+cursor:pointer;
+
+}
+
+.scoreBtn{
+
+margin-top:15px;
+
+background:#100b38;
+
+border:2px solid #8b00ff;
+
+color:white;
+
+padding:14px 25px;
+
+border-radius:10px;
+
+font-weight:bold;
+
+}
+
+.filters{
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+width:350px;
+
+}
+
+input,select{
+
+background:#08082a;
+
+border:2px solid #7b20ff;
+
+color:white;
+
+padding:15px;
+
+border-radius:10px;
+
+font-size:16px;
+
+}
+
+table{
+
+width:100%;
+
+margin-top:35px;
+
+border-collapse:collapse;
+
+background:#05051d;
+
+border-radius:15px;
+
+overflow:hidden;
+
+}
+
+th{
+
+padding:18px;
+
+color:#aaa;
+
+text-align:left;
+
+}
+
+td{
+
+padding:20px;
+
+border-bottom:1px solid #222250;
+
+}
+
+tr:hover{
+
+background:#11115a;
+
+}
+
+.first{
+
+background:
+
+linear-gradient(90deg,#301bff,#1a1068);
+
+}
+
+.rank{
+
+color:#ffb300;
+
+font-size:22px;
+
+font-weight:bold;
+
+}
+
+.points{
+
+color:#bd00ff;
+
+font-weight:bold;
+
+font-size:20px;
+
+}
+
+.footer{
+
+text-align:center;
+
+margin:30px;
+
+color:#aaa;
+
+}
+
+.green{
+
+color:#00ff99;
+
+
+}
+
+/* MODAL */
+
+.modal{
+
+display:none;
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:#000000cc;
+
+align-items:center;
+
+justify-content:center;
+
+}
+
+.modalBox{
+
+background:#08082a;
+
+border:2px solid #8b00ff;
+
+border-radius:15px;
+
+width:420px;
+
+padding:25px;
+
+box-shadow:0 0 35px #8b00ff;
+
+}
+
+.modalBox h2{
+
+color:#a000ff;
+
+}
+
+.row{
+
+display:flex;
+
+justify-content:space-between;
+
+padding:12px;
+
+border-bottom:1px solid #333;
+
+}
+
+.close{
+
+margin-top:20px;
+
+background:#8b00ff;
+
+color:white;
+
+border:0;
+
+padding:12px 25px;
+
+border-radius:8px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="nav">
+
+<div class="logo">
+
+FORTNITE <span>◈ LAST CIRCLE</span>
+
+</div>
+
+<div class="menu">
+
+<div>HOME</div>
+
+<div class="active">LEADERBOARD</div>
+
+<div>EVENTS</div>
+
+<div>NEWS</div>
+
+<div>ABOUT</div>
+
+</div>
+
+<div class="button">
+
+🎮 WATCH LIVE
+
+</div>
+
+</div>
+
+<div class="container">
+
+<h1>
+
+<span>LAST CIRCLE</span> LEADERBOARD
+
+</h1>
+
+<p class="subtitle">
+
+Compete against the best. Earn points, climb ranks, and prove you're the last one standing.
+
+</p>
+
+<div class="top">
+
+<div class="card score">
+
+<h3>SCORING FORMAT</h3>
+
+🏆 Victory Royale
+
+<b>65 Points</b>
+
+<br><br>
+
+⚡ Each Elimination
+
+<b>2 Points</b>
+
+<br>
+
+<button class="scoreBtn" onclick="openScore()">
+
+VIEW FULL SCORING →
+
+</button>
+
+</div>
+
+<div class="filters">
+
+<input
+
+id="search"
+
+placeholder="🔍 Search player..."
+
+onkeyup="search()"
+
+>
+
+<select>
+
+<option>CURRENT SEASON</option>
+
+<option>Season 1</option>
+
+<option>Season 2</option>
+
+</select>
+
+<select>
+
+<option>ALL REGIONS</option>
+
+<option>NA</option>
+
+<option>EU</option>
+
+</select>
+
+</div>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>RANK</th>
+
+<th>PLAYER</th>
+
+<th>KILLS</th>
+
+<th>MATCHES</th>
+
+<th>WINS</th>
+
+<th>POINTS</th>
+
+</tr>
+
+</thead>
+
+<tbody id="board"></tbody>
+
+</table>
+
+<div class="footer">
+
+Leaderboard updates in real-time.
+
+Last updated:
+
+<span class="green">just now ●</span>
+
+</div>
+
+</div>
+
+<!-- SCORE POPUP -->
+
+<div class="modal" id="modal">
+
+<div class="modalBox">
+
+<h2>FNCS DIVISION 1 SCORING</h2>
+
+<div class="row">
+
+<span>Victory Royale</span>
+
+<b>65</b>
+
+</div>
+
+<div class="row">
+
+<span>2nd Place</span>
+
+<b>56</b>
+
+</div>
+
+<div class="row">
+
+<span>3rd Place</span>
+
+
+<b>52</b>
+
+</div>
+
+<div class="row">
+
+<span>4th Place</span>
+
+<b>48</b>
+
+</div>
+
+<div class="row">
+
+<span>5th Place</span>
+
+<b>44</b>
+
+</div>
+
+<div class="row">
+
+let players=[
+
+{name:"YourName",team:"Elite Soldiers",kills:42,matches:6,wins:2},
+
+{name:"Alakirbe",team:"plcz ?!",kills:30,matches:6,wins:0},
+
+{name:"AG FLOBBY ツツ",team:"7VEN Arky",kills:41,matches:4,wins:2},
+
+{name:"Lumpy lemons",team:"BC13ARMY",kills:37,matches:7,wins:0},
+
+{name:"zLeo ツ",team:"TheBestSupporter",kills:5,matches:7,wins:0},
+
+{name:"thx4 qual div4",team:"kirua x thxgoat",kills:21,matches:4,wins:0},
+
+{name:"Shury4ek lfg",team:"PDR33",kills:14,matches:6,wins:0},
+
+{name:"gotham skenfv!",team:"23 Flores",kills:19,matches:4,wins:1},
+
+{name:"Sporg.",team:"iamBob.",kills:17,matches:6,wins:0},
+
+{name:"Clapz 1v!",team:"kimchibot!",kills:24,matches:6,wins:1}
+
+];
+
+players.forEach(p=>{
+
+p.points =
+
+(p.wins*65)+(p.kills*2);
+
+});
+
+players.sort((a,b)=>b.points-a.points);
+
+function render(list){
+
+let html="";
+
+list.forEach((p,i)=>{
+
+html+=`
+
+<tr class="${i==0?'first':''}">
+
+<td class="rank">${i+1}</td>
+
+<td>
+
+<b>${p.name}</b>
+
+<br>
+
+<small>${p.team}</small>
+
+</td>
+
+<td>${p.kills}</td>
+
+<td>${p.matches}</td>
+
+<td>${p.wins}</td>
+
+<td class="points">${p.points}</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById("board").innerHTML=html;
+
+}
+
+render(players);
+
+function search(){
+
+let text =
+
+document.getElementById("search")
+
+.value
+
+.toLowerCase();
+
+render(
+
+players.filter(p=>
+
+p.name.toLowerCase()
+
+.includes(text)
+
+)
+
+);
+
+}
+
+function openScore(){
+
+document.getElementById("modal")
+
+.style.display="flex";
+
+}
+
+function closeScore(){
+
+document.getElementById("modal")
+
+.style.display="none";
+
+}
+
+</script>
+
+</body>
+
+</html>
